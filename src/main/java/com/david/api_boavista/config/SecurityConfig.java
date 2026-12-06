@@ -58,6 +58,8 @@ public class SecurityConfig {
             List.of("http://localhost:4200")
         );
 
+        configuration.setAllowCredentials(true);
+
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
         );
