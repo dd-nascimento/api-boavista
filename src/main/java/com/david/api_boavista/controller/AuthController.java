@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import com.david.api_boavista.dto.LoginRequestDTO;
+import com.david.api_boavista.dto.UsuarioResponseDTO;
 import com.david.api_boavista.entities.Usuario;
 import com.david.api_boavista.service.JwtService;
 
@@ -58,6 +60,22 @@ public class AuthController {
             return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .build();
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioResponseDTO> me(
+        Authentication authentication) {
+
+        Usuario usuario = (Usuario) authentication.getPrincipal();
+
+        UsuarioResponseDTO response = UsuarioResponseDTO.builder()
+            .id(usuario.getId())
+            .nome(usuario.getNome())
+            .email(usuario.getEmail())
+            .role(usuario.getRole())
+            .build();
+
+        return ResponseEntity.ok(response);
     }
 
 }
