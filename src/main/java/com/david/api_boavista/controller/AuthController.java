@@ -2,6 +2,7 @@ package com.david.api_boavista.controller;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -43,8 +44,12 @@ public class AuthController {
                     loginRequest.getEmail(), 
                     loginRequest.getPassword()
                 );
-            Authentication authentication =
-                authenticationManager.authenticate(credentials);
+            Authentication authentication;
+                try {
+                    authentication = authenticationManager.authenticate(credentials);
+                } catch (BadCredentialsException exception) {
+                    throw new BadCredentialsException("Usuário ou senha inválido.");
+                }
             
             Usuario usuario = (Usuario) authentication.getPrincipal();
             
