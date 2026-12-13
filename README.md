@@ -1,5 +1,5 @@
 # API Boa Vista
-https://img.shields.io/badge/api_bv-v1.0-blue
+![API Boa Vista](https://img.shields.io/badge/api_bv-v1.0-blue)
 
 Em desenvolvimento para reciclagem de conhecimento em JAVA, GIT, SQL, DOCKER. 
 
